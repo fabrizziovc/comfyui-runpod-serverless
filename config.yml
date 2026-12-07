@@ -2,9 +2,27 @@ models:
   - url: https://huggingface.co/Phr00t/WAN2.2-14B-Rapid-AllInOne/resolve/main/v10/wan2.2-i2v-rapid-aio-v10.safetensors
     destination: checkpoints
     optional: false
+  - url: https://huggingface.co/Phr00t/WAN2.2-14B-Rapid-AllInOne/resolve/main/v10/wan2.2-i2v-rapid-aio-v10-nsfw.safetensors
+    destination: checkpoints
+  - url: https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Wan2_1-I2V-14B-480P_fp8_e4m3fn.safetensors
+    destination: diffusion_models
+  - url: https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/InfiniteTalk/Wan2_1-InfiniTetalk-Single_fp16.safetensors
+    destination: diffusion_models
+  - url: https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Lightx2v/lightx2v_I2V_14B_480p_cfg_step_distill_rank64_bf16.safetensors
+    destination: loras
+  - url: https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/umt5-xxl-enc-bf16.safetensors
+    destination: text_encoders
+  - url: https://huggingface.co/Kijai/WanVideo_comfy/resolve/main/Wan2_1_VAE_bf16.safetensors
+    destination: vae
+  - url: https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/clip_vision/clip_vision_h.safetensors
+    destination: clip_vision
 
 nodes:
   - url: https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git
     version: latest
   - url: https://github.com/kijai/ComfyUI-KJNodes.git
+    version: latest
+  - url: https://github.com/kijai/ComfyUI-WanVideoWrapper.git
+    version: latest
+  - url: https://github.com/ShmuelRonen/ComfyUI-LatentSyncWrapper.git
     version: latest
