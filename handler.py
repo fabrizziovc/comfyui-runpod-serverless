@@ -312,8 +312,8 @@ def get_output_images(history: Dict[str, Any]) -> List[Dict[str, str]]:
 
     outputs = history.get("outputs", {})
     for node_id, node_output in outputs.items():
-        if "images" in node_output:
-            for image_info in node_output["images"]:
+        for out_key in ("images", "gifs", "videos"):
+            for image_info in node_output.get(out_key, []):
                 images.append({
                     "filename": image_info.get("filename"),
                     "subfolder": image_info.get("subfolder", ""),
@@ -422,13 +422,19 @@ def process_images_with_s3(output_images: List[Dict[str, str]]) -> List[Dict[str
                     "node_id": node_id
                 })
         else:
-            # S3 not configured, use ComfyUI URLs
-            processed_images.append({
+                        # S3 not configured: return the file itself as base64
+            item = {
                 "url": get_image_url(filename, subfolder, folder_type),
                 "filename": filename,
-                "type": "comfyui_url",
+                "type": "base64",
                 "node_id": node_id
-            })
+            }
+            try:
+                item["data"] = base64.b64encode(download_image_from_comfy(filename, subfolder, folder_type)).decode()
+            except Exception as e:
+                item["type"] = "comfyui_url"
+                print(f"Could not read output {filename}: {e}")
+            processed_images.append(item)
 
     return processed_images
 
