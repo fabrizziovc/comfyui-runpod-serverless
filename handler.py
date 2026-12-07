@@ -297,6 +297,8 @@ def wait_for_completion(prompt_id: str, client_id: str, timeout: int = 600, poll
 
         if history and history.get("status", {}).get("completed", False):
             return history
+        if history and history.get("status", {}).get("status_str") == "error":
+            raise RuntimeError(f"ComfyUI error: {history.get('status', {}).get('messages')}")
 
         time.sleep(poll_interval)
 
