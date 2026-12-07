@@ -16,6 +16,8 @@ models:
     destination: vae
   - url: https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/clip_vision/clip_vision_h.safetensors
     destination: clip_vision
+  - url: https://huggingface.co/Kijai/wav2vec2_safetensors/resolve/main/wav2vec2-chinese-base_fp16.safetensors
+    destination: wav2vec2
 
 nodes:
   - url: https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git
