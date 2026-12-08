@@ -28,3 +28,5 @@ nodes:
     version: latest
   - url: https://github.com/ShmuelRonen/ComfyUI-LatentSyncWrapper.git
     version: latest
+  - url: https://github.com/Fannovel16/ComfyUI-Frame-Interpolation.git
+    version: latest
