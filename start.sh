@@ -446,7 +446,7 @@ if [ "$SKIP_INSTALL" = false ]; then
 fi
 
 # InfiniteTalk needs transformers 4.x; RIFE needs kornia
-uv pip install --system --no-cache "transformers>=4.49,<5" kornia || echo "warning: could not pin transformers"
+uv pip install --system --no-cache "transformers>=4.49,<5" "diffusers==0.35.2" "huggingface_hub<1.0" || echo "warning: could not pin transformers"
 
 # Download models from config.yml
 
