@@ -445,6 +445,9 @@ if [ "$SKIP_INSTALL" = false ]; then
     echo ""
 fi
 
+# InfiniteTalk needs transformers 4.x; RIFE needs kornia
+uv pip install --system --no-cache "transformers>=4.49,<5" kornia || echo "warning: could not pin transformers"
+
 # Download models from config.yml
 
 if [ "$SKIP_INSTALL" = false ]; then
