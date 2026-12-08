@@ -62,7 +62,7 @@ except ImportError:
 VALID_DESTINATIONS = {
     "checkpoints", "clip", "clip_vision", "configs", "controlnet",
     "diffusion_models", "embeddings", "loras", "upscale_models", "vae",
-    "sams", "detection", "text_encoders", "unet", "style_models", "hypernetworks", "wav2vec2",
+    "sams", "detection", "text_encoders", "unet", "style_models", "hypernetworks", "wav2vec2","latent_upscale_models",
 }
 
 # Valid model file extensions
