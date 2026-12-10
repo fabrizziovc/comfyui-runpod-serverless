@@ -9,11 +9,13 @@ models:
     destination: vae
   - url: https://huggingface.co/Lightricks/LTX-2.5/resolve/main/latent_upscale_models/ltx-2.5-latent-spatial-upscaler-x2-bf16-1.0.safetensors
     destination: latent_upscale_models
-  - url: https://huggingface.co/Lightricks/LTX-2.5-22b-LoRA-Slow-Motion-Control/resolve/main/ltx-2.5-22b-lora-slow-motion-control-1.0.safetensors
+  - url: https://huggingface.co/LiconStudio/LTX-2.5-Multiple-Subject-Reference/resolve/main/LTX-2.5-Licon-MSR-V2.safetensors
     destination: loras
 
 nodes:
   - url: https://github.com/Kosinkadink/ComfyUI-VideoHelperSuite.git
     version: latest
   - url: https://github.com/kijai/ComfyUI-KJNodes.git
+    version: latest
+  - url: https://github.com/liconstudio/ComfyUI-LTX2.5-MSR.git
     version: latest
